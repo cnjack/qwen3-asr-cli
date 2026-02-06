@@ -5,6 +5,7 @@ import sys
 import os
 import warnings
 import logging
+import argparse
 from pathlib import Path
 
 # Suppress warnings from third-party libraries
@@ -18,20 +19,26 @@ from qwen_asr import Qwen3ASRModel
 
 
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: qwen3-asr <audio_file>", file=sys.stderr)
-        print("Example: qwen3-asr recording.mp3", file=sys.stderr)
-        sys.exit(1)
-
-    audio_path = sys.argv[1]
-
-    # Determine model path - use Qwen3-ASR-0.6B relative to script location
-    script_dir = Path(__file__).parent.resolve()
-    model_path = script_dir / "Qwen3-ASR-0.6B"
-    if not model_path.exists():
-        print(f"Error: Model not found at {model_path}", file=sys.stderr)
-        print("Please ensure 'Qwen3-ASR-0.6B' directory exists in the project directory.", file=sys.stderr)
-        sys.exit(1)
+    parser = argparse.ArgumentParser(
+        description="Speech to text transcription using Qwen3-ASR model",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  qwen3-asr-cli recording.mp3
+  qwen3-asr-cli recording.mp3 --model Qwen/Qwen3-ASR-0.6B
+  qwen3-asr-cli recording.mp3 --model ./Qwen3-ASR-1.7B
+        """
+    )
+    parser.add_argument("audio_file", help="Path to the audio file to transcribe")
+    parser.add_argument(
+        "--model",
+        default="Qwen/Qwen3-ASR-1.7B",
+        help="Model name or path (default: Qwen/Qwen3-ASR-1.7B). Use official model name (e.g., Qwen/Qwen3-ASR-0.6B) or local path (e.g., ./Qwen3-ASR-1.7B)"
+    )
+    
+    args = parser.parse_args()
+    audio_path = args.audio_file
+    model_name_or_path = args.model
 
     # Determine device and dtype
     if torch.cuda.is_available():
@@ -46,7 +53,7 @@ def main():
 
     # Load model
     model = Qwen3ASRModel.from_pretrained(
-        str(model_path),
+        model_name_or_path,
         dtype=dtype,
         device_map=device_map,
         max_inference_batch_size=32,

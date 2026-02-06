@@ -1,6 +1,6 @@
 # Qwen3-ASR-CLI
 
-A command-line tool for speech-to-text transcription using [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) model.
+A command-line tool for speech-to-text transcription using [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) model.
 
 ## Features
 
@@ -25,34 +25,60 @@ git clone https://github.com/cnjack/qwen3-asr-cli.git
 cd qwen3-asr-cli
 ```
 
-2. Download the Qwen3-ASR model:
-
-```bash
-# Using huggingface-cli
-huggingface-cli download Qwen/Qwen3-ASR-0.6B --local-dir Qwen3-ASR-0.6B
-
-# Or using git lfs
-git lfs install
-git clone https://huggingface.co/Qwen/Qwen3-ASR-0.6B
-```
-
-3. Install globally:
+2. Install globally:
 
 ```bash
 uv tool install -e .
 ```
 
+3. (Optional) Download models locally:
+
+By default, the tool uses `Qwen/Qwen3-ASR-1.7B` and will download it automatically from Hugging Face on first use. If you prefer to download models manually or need offline access, use one of the following methods:
+
+**Download through ModelScope (recommended for users in Mainland China):**
+
+```bash
+pip install -U modelscope
+modelscope download --model Qwen/Qwen3-ASR-1.7B --local_dir ./Qwen3-ASR-1.7B
+modelscope download --model Qwen/Qwen3-ASR-0.6B --local_dir ./Qwen3-ASR-0.6B
+modelscope download --model Qwen/Qwen3-ForcedAligner-0.6B --local_dir ./Qwen3-ForcedAligner-0.6B
+```
+
+**Download through Hugging Face:**
+
+```bash
+pip install -U "huggingface_hub[cli]"
+huggingface-cli download Qwen/Qwen3-ASR-1.7B --local-dir ./Qwen3-ASR-1.7B
+huggingface-cli download Qwen/Qwen3-ASR-0.6B --local-dir ./Qwen3-ASR-0.6B
+huggingface-cli download Qwen/Qwen3-ForcedAligner-0.6B --local-dir ./Qwen3-ForcedAligner-0.6B
+```
+
+**Note:** If you download models locally, you'll need to specify the model path using the `--model` parameter when running the CLI.
+
 ## Usage
 
 ```bash
-qwen3-asr-cli <audio_file>
+qwen3-asr-cli <audio_file> [--model MODEL_NAME_OR_PATH]
 ```
+
+### Options
+
+- `audio_file`: Path to the audio file to transcribe (required)
+- `--model`: Model name or local path (default: `Qwen/Qwen3-ASR-1.7B`)
+  - Use official model name: `Qwen/Qwen3-ASR-1.7B`, `Qwen/Qwen3-ASR-0.6B`
+  - Use local path: `./Qwen3-ASR-1.7B`, `./Qwen3-ASR-0.6B`
 
 ### Examples
 
 ```bash
-# Transcribe a local audio file
+# Transcribe using default model (Qwen/Qwen3-ASR-1.7B)
 qwen3-asr-cli recording.mp3
+
+# Transcribe using a different official model
+qwen3-asr-cli recording.mp3 --model Qwen/Qwen3-ASR-0.6B
+
+# Transcribe using a locally downloaded model
+qwen3-asr-cli meeting.wav --model ./Qwen3-ASR-1.7B
 
 # Transcribe and save to file
 qwen3-asr-cli meeting.wav > transcript.txt
@@ -84,6 +110,17 @@ Add the following to your OpenClaw configuration:
       }
     }
   }
+}
+```
+
+To use a different model or a locally downloaded model, add the `--model` parameter:
+
+```json
+{
+  "type": "cli",
+  "command": "qwen3-asr-cli",
+  "args": ["{{MediaPath}}", "--model", "Qwen/Qwen3-ASR-0.6B"],
+  "timeoutSeconds": 120
 }
 ```
 
