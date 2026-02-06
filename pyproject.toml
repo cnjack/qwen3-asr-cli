@@ -5,6 +5,7 @@ description = "CLI for speech-to-text transcription using Qwen3-ASR model"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "modelscope>=1.34.0",
     "qwen-asr>=0.0.6",
 ]
 

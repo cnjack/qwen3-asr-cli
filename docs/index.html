@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Voice Recorder</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <h1><i class="fa-solid fa-microphone-lines"></i> Voice Recorder</h1>
+            <p>High Quality WebM Recording</p>
+        </header>
+
+        <main>
+            <div class="device-selection">
+                <select id="micSelect">
+                    <option value="" disabled selected>Select Microphone</option>
+                </select>
+            </div>
+
+            <div class="visualizer-container">
+                <canvas id="visualizer"></canvas>
+            </div>
+
+            <div class="timer" id="timer">00:00</div>
+
+            <div class="controls">
+                <button id="toggleRecordBtn" class="control-btn record-btn">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <i class="fa-solid fa-circle-notch fa-spin"></i> Processing...
+            </div>
+
+            <div class="status-message" id="statusMessage">Ready to record</div>
+        </main>
+
+        <section class="recordings-list">
+            <h2>Your Recordings</h2>
+            <div id="recordingsContainer" class="recordings-container">
+                <!-- Recordings will appear here -->
+                <div class="empty-state">No recordings yet</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Main App -->
+    <script src="app.js"></script>
+</body>
+
+</html>
