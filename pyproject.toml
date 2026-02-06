@@ -1,0 +1,12 @@
+[project]
+name = "qwen3-asr-cli"
+version = "0.1.0"
+description = "CLI for speech-to-text transcription using Qwen3-ASR model"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "qwen-asr>=0.0.6",
+]
+
+[project.scripts]
+qwen3-asr-cli = "main:main"
