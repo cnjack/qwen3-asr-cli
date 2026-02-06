@@ -16,7 +16,15 @@ A command-line tool for speech-to-text transcription using [Qwen3-ASR](https://h
 - Python 3.12+
 - [uv](https://github.com/astral-sh/uv) package manager
 
-### Steps
+### Quick Install (Recommended)
+
+Install directly from GitHub:
+
+```bash
+uv tool install git+https://github.com/cnjack/qwen3-asr-cli.git
+```
+
+### Install from Source (for development)
 
 1. Clone the repository:
 
@@ -31,7 +39,7 @@ cd qwen3-asr-cli
 uv tool install -e .
 ```
 
-3. (Optional) Download models locally:
+### (Optional) Download Models Locally
 
 By default, the tool uses `Qwen/Qwen3-ASR-1.7B` and will download it automatically from Hugging Face on first use. If you prefer to download models manually or need offline access, use one of the following methods:
 
